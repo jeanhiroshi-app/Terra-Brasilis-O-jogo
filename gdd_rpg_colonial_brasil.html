@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0704;
+    color: #e8d5a3;
+    font-family: 'Crimson Pro', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .parchment-bg {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(139,90,30,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(100,60,10,0.15) 0%, transparent 60%),
+      linear-gradient(180deg, #0d0904 0%, #120c05 40%, #0e0a05 100%);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 3.5rem 2rem 2.5rem;
+    border-bottom: 1px solid rgba(180,130,50,0.25);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(180,130,50,0.04) 40px
+      );
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(180,130,50,0.5);
+    color: #b48228;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 5vw, 46px);
+    font-weight: 700;
+    color: #d4a843;
+    line-height: 1.2;
+    text-shadow: 0 0 40px rgba(180,130,50,0.3);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(12px, 2vw, 17px);
+    color: #8a6a30;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: #c4a870;
+    max-width: 640px;
+    margin: 0 auto 1.8rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .period-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(180,130,50,0.1);
+    border: 1px solid rgba(180,130,50,0.3);
+    border-radius: 2px;
+    padding: 6px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: #b48228;
+  }
+
+  .divider-ornament {
+    text-align: center;
+    color: rgba(180,130,50,0.5);
+    font-size: 20px;
+    margin: 0.8rem 0;
+    letter-spacing: 0.5em;
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border-bottom: 1px solid rgba(180,130,50,0.2);
+    background: rgba(0,0,0,0.3);
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 14px 22px;
+    color: #7a6040;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: #c4a055; }
+  .nav-btn.active {
+    color: #d4a843;
+    border-bottom-color: #d4a843;
+    background: rgba(180,130,50,0.06);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 2.5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: #7a6040;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(180,130,50,0.2);
+  }
+
+  /* CHAPTERS */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .chapter-card {
+    background: rgba(20,14,6,0.8);
+    border: 1px solid rgba(180,130,50,0.2);
+    border-left: 3px solid;
+    padding: 1.2rem 1.3rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .chapter-card:hover {
+    border-color: rgba(180,130,50,0.5);
+    background: rgba(30,20,8,0.9);
+    transform: translateY(-2px);
+  }
+
+  .chapter-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11px;
+    color: inherit;
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+    margin-bottom: 5px;
+  }
+
+  .chapter-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e8d5a3;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .chapter-period {
+    font-size: 12px;
+    color: #7a6040;
+    font-style: italic;
+  }
+
+  .chapter-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 18px;
+    opacity: 0.6;
+  }
+
+  /* COLOR-CODED ERAS */
+  .era-descobrimento { border-left-color: #3a8fc5; color: #3a8fc5; }
+  .era-colonial { border-left-color: #8B6914; color: #8B6914; }
+  .era-conflicts { border-left-color: #8B2020; color: #8B2020; }
+  .era-quilombos { border-left-color: #2a7a2a; color: #2a7a2a; }
+  .era-bandeiras { border-left-color: #9B5500; color: #9B5500; }
+  .era-ouro { border-left-color: #b48228; color: #b48228; }
+  .era-revoltas { border-left-color: #6a3080; color: #6a3080; }
+  .era-final { border-left-color: #c0392b; color: #c0392b; }
+
+  /* MECHANICS */
+  .mechanics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .mechanic-card {
+    background: rgba(15,10,3,0.9);
+    border: 1px solid rgba(180,130,50,0.15);
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .mechanic-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .mechanic-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: #d4a843;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .mechanic-desc {
+    font-size: 13px;
+    color: #8a7050;
+    line-height: 1.5;
+  }
+
+  /* STATS BARS */
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #8a7050;
+    width: 130px;
+    flex-shrink: 0;
+  }
+
+  .stat-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(180,130,50,0.1);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8B6914, #d4a843);
+    border-radius: 0;
+    transition: width 1s ease;
+  }
+
+  .stat-val {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #b48228;
+    width: 30px;
+    text-align: right;
+  }
+
+  /* SOUNDTRACK */
+  .track-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .track-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15,10,3,0.8);
+    border: 1px solid rgba(180,130,50,0.12);
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .track-item:hover {
+    border-color: rgba(180,130,50,0.35);
+    background: rgba(25,16,4,0.9);
+  }
+
+  .track-num {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #5a4020;
+    width: 20px;
+    text-align: center;
+  }
+
+  .track-info { flex: 1; }
+
+  .track-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: #e8d5a3;
+    margin-bottom: 2px;
+  }
+
+  .track-chapter {
+    font-size: 12px;
+    color: #7a6040;
+    font-style: italic;
+  }
+
+  .track-duration {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #7a6040;
+  }
+
+  .track-type {
+    font-size: 11px;
+    padding: 3px 10px;
+    border: 1px solid rgba(180,130,50,0.3);
+    color: #b48228;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+  }
+
+  /* CREDITS SCREEN */
+  .credits-screen {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    border: 1px solid rgba(180,130,50,0.15);
+    background: rgba(8,4,0,0.8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .credits-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(180,130,50,0.06) 0%, transparent 70%);
+  }
+
+  .portrait-frame {
+    display: inline-block;
+    width: 120px;
+    height: 150px;
+    border: 2px solid rgba(180,130,50,0.5);
+    background: rgba(20,12,4,0.9);
+    margin: 0 auto 1.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+
+  .portrait-frame::before, .portrait-frame::after {
+    content: '✦';
+    position: absolute;
+    color: rgba(180,130,50,0.4);
+    font-size: 12px;
+  }
+  .portrait-frame::before { top: -8px; left: 50%; transform: translateX(-50%); }
+  .portrait-frame::after { bottom: -8px; left: 50%; transform: translateX(-50%); }
+
+  .credits-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 24px;
+    color: #d4a843;
+    margin-bottom: 0.5rem;
+  }
+
+  .credits-title-text {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: #7a6040;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+  }
+
+  .credits-quote {
+    font-size: 17px;
+    color: #c4a870;
+    font-style: italic;
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.8;
+  }
+
+  .credits-date {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #5a4020;
+    letter-spacing: 0.2em;
+  }
+
+  .flame-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 1.5rem 0;
+    font-size: 20px;
+    opacity: 0.7;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(180,130,50,0.2);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.8rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 4px;
+    width: 13px;
+    height: 13px;
+    border: 1px solid #8B6914;
+    background: #0d0904;
+    transform: rotate(45deg);
+  }
+
+  .timeline-year {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #b48228;
+    letter-spacing: 0.15em;
+    margin-bottom: 3px;
+  }
+
+  .timeline-event {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: #e8d5a3;
+    margin-bottom: 3px;
+  }
+
+  .timeline-detail {
+    font-size: 13px;
+    color: #7a6040;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .nav-btn { padding: 10px 12px; font-size: 10px; }
+    .hero { padding: 2rem 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="parchment-bg">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Game Design Document</div>
+    <div class="hero-title">Terra Brasilis</div>
+    <div class="hero-subtitle">RPG Histórico · Aventura · Simulação Brasileira</div>
+    <div class="divider-ornament">⸻ ✦ ⸻</div>
+    <p class="hero-desc">
+      Explore cinco séculos de história viva — das caravelas de Cabral às tochas da Inconfidência Mineira.
+      Tome decisões que mudam o destino de uma nação em formação.
+    </p>
+    <div class="period-tag">
+      <span>⚓</span>
+      <span>Período Colonial · 1500 – 1792</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showTab('chapters')">Capítulos</button>
+    <button class="nav-btn" onclick="showTab('mechanics')">Mecânicas</button>
+    <button class="nav-btn" onclick="showTab('soundtrack')">Trilha Sonora</button>
+    <button class="nav-btn" onclick="showTab('timeline')">Cronologia</button>
+    <button class="nav-btn" onclick="showTab('credits')">Créditos Finais</button>
+  </nav>
+
+  <!-- CHAPTERS -->
+  <div id="sec-chapters" class="section active">
+    <div class="section-title">Cronologia dos Capítulos</div>
+    <div class="chapters-grid">
+
+      <div class="chapter-card era-descobrimento">
+        <div class="chapter-num">Capítulo I</div>
+        <div class="chapter-name">O Descobrimento do Novo Mundo</div>
+        <div class="chapter-period">1500 — Chegada de Cabral. Primeiro contato com povos indígenas.</div>
+        <div class="chapter-badge"><img src = " Novo Mundo.png" Height = "100px"> </img></div>
+      </div>
+
+      <div class="chapter-card era-colonial">
+        <div class="chapter-num">Capítulo II</div>
+        <div class="chapter-name">Engenhos do Açúcar e as Primeiras Vilas</div>
+        <div class="chapter-period">1532–1550 — Colonização, escravidão e a economia do açúcar.</div>
+        <div class="chapter-badge"><img src = " Enegnho do Acuçár.png" Height = "100px"> </img></div>
+      </div>
+
+      <div class="chapter-card era-colonial">
+        <div class="chapter-num">Capítulo III</div>
+        <div class="chapter-name">Companhia de Jesus e a Catequização</div>
+        <div class="chapter-period">1549–1580 — Jesuítas, missões e a luta pela alma indígena.</div>
+        <div class="chapter-badge"><img src = " Companhia de Jesus.png" Height = "100px"> </img></div>
+      </div>
+
+      <div class="chapter-card era-conflicts">
+        <div class="chapter-num">Capítulo IV</div>
+        <div class="chapter-name">Franceses, Revoltas e Drogas do Sertão</div>
+        <div class="chapter-period">1555–1620 — França Antártica, contrabando e resistência.</div>
+        <div class="chapter-badge"></div>
+      </div>
+
+      <div class="chapter-card era-conflicts">
+        <div class="chapter-num">Capítulo V</div>
+        <div class="chapter-name">A Invasão Holandesa no Brasil</div>
+        <div class="chapter-period">1624–1654 — WIC, Recife holandês e Maurício de Nassau.</div>
+        <div class="chapter-badge"></div>
+      </div>
+
+      <div class="chapter-card era-conflicts">
+        <div class="chapter-num">Capítulo VI</div>
+        <div class="chapter-name">As Batalhas dos Guararapes</div>
+        <div class="chapter-period">1648–1654 — Nascimento do Exército Brasileiro. Expulsão dos flamengos.</div>
+        <div class="chapter-badge">🏹</div>
+      </div>
+
+      <div class="chapter-card era-quilombos">
+        <div class="chapter-num">Capítulo VII</div>
+        <div class="chapter-name">A Terra dos Quilombos</div>
+        <div class="chapter-period">1600–1695 — Palmares, Zumbi e a resistência africana.</div>
+        <div class="chapter-badge">🛡</div>
+      </div>
+
+      <div class="chapter-card era-bandeiras">
+        <div class="chapter-num">Capítulo VIII</div>
+        <div class="chapter-name">Os Bandeirantes e a Expansão Territorial</div>
+        <div class="chapter-period">1628–1720 — Desbravamento, escravização e o alargamento das fronteiras.</div>
+        <div class="chapter-badge">🗺</div>
+      </div>
+
+      <div class="chapter-card era-ouro">
+        <div class="chapter-num">Capítulo IX</div>
+        <div class="chapter-name">O Ouro de Minas Gerais</div>
+        <div class="chapter-period">1690–1750 — A corrida do ouro, Vila Rica e Aleijadinho.</div>
+        <div class="chapter-badge">✦</div>
+      </div>
+
+      <div class="chapter-card era-revoltas">
+        <div class="chapter-num">Capítulo X</div>
+        <div class="chapter-name">Revoltas do Séc. XVIII e o Tratado de Madri</div>
+        <div class="chapter-period">1750–1770 — Fronteiras redesenhadas, tensões e insatisfação colonial.</div>
+        <div class="chapter-badge">📜</div>
+      </div>
+
+      <div class="chapter-card era-final" style="grid-column: span 1;">
+        <div class="chapter-num">Capítulo XI — Encerramento</div>
+        <div class="chapter-name">A Inconfidência Mineira e Tiradentes</div>
+        <div class="chapter-period">1789–1792 — O mártir da liberdade. Antes de sua morte, aparece nos créditos finais do jogo.</div>
+        <div class="chapter-badge">🕯</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MECHANICS -->
+  <div id="sec-mechanics" class="section">
+    <div class="section-title">Mecânicas do Jogo</div>
+
+    <div class="mechanics-grid" style="margin-bottom: 2.5rem;">
+      <div class="mechanic-card">
+        <span class="mechanic-icon">⚖</span>
+        <div class="mechanic-name">Sistema de Facções</div>
+        <div class="mechanic-desc">Alinhe-se com Coroa Portuguesa, Jesuítas, Colonos, Indígenas ou Quilombolas. Cada escolha altera o mundo.</div>
+      </div>
+      <div class="mechanic-card">
+        <span class="mechanic-icon">🗣</span>
+        <div class="mechanic-name">Diplomacia Histórica</div>
+        <div class="mechanic-desc">Negocie em português arcaico, tupi e holandês. Palavras têm peso político e religiosos.</div>
+      </div>
+      <div class="mechanic-card">
+        <span class="mechanic-icon">🌿</span>
+        <div class="mechanic-name">Economia Colonial</div>
+        <div class="mechanic-desc">Gerencie engenhos, drogas do sertão e ouro. Impostos da Coroa e contrabando mudam o equilíbrio.</div>
+      </div>
+      <div class="mechanic-card">
+        <span class="mechanic-icon">⚔</span>
+        <div class="mechanic-name">Batalhas Táticas</div>
+        <div class="mechanic-desc">Combate em turno com formações da época — guerrilha indígena, terços portugueses, mosquetes holandeses.</div>
+      </div>
+      <div class="mechanic-card">
+        <span class="mechanic-icon">📜</span>
+        <div class="mechanic-name">Memória Histórica</div>
+        <div class="mechanic-desc">Cada capítulo desbloqueia documentos reais, mapas e relatos de época no Museu do Jogo.</div>
+      </div>
+      <div class="mechanic-card">
+        <span class="mechanic-icon">🧭</span>
+        <div class="mechanic-name">Exploração Aberta</div>
+        <div class="mechanic-desc">Percorra o litoral, sertão e Minas Gerais. Descubra eventos aleatórios baseados em fatos históricos.</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top: 2rem;">Atributos do Personagem</div>
+    <div style="max-width: 500px;">
+      <div class="stat-row">
+        <span class="stat-label">Eloquência</span>
+        <div class="stat-bar"><div class="stat-fill" style="width: 80%;"></div></div>
+        <span class="stat-val">80</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Fé e Doutrina</span>
+        <div class="stat-bar"><div class="stat-fill" style="width: 65%;"></div></div>
+        <span class="stat-val">65</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Bravura em Batalha</span>
+        <div class="stat-bar"><div class="stat-fill" style="width: 72%;"></div></div>
+        <span class="stat-val">72</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Conhecimento do Sertão</span>
+        <div class="stat-bar"><div class="stat-fill" style="width: 55%;"></div></div>
+        <span class="stat-val">55</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Influência Política</span>
+        <div class="stat-bar"><div class="stat-fill" style="width: 90%;"></div></div>
+        <span class="stat-val">90</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Lealdade à Coroa</span>
+        <div class="stat-bar"><div class="stat-fill" style="width: 40%;"></div></div>
+        <span class="stat-val">40</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUNDTRACK -->
+  <div id="sec-soundtrack" class="section">
+    <div class="section-title">Trilha Sonora Original</div>
+    <div class="track-list">
+
+      <div class="track-item">
+        <div class="track-num">01</div>
+        <div class="track-info">
+          <div class="track-name">Além do Mar Tenebroso</div>
+          <div class="track-chapter">Cap. I — O Descobrimento</div>
+        </div>
+        <div class="track-type">Orquestral</div>
+        <div class="track-duration">4:32</div>
+      </div>
+
+      <div class="track-item">
+        <div class="track-num">02</div>
+        <div class="track-info">
+          <div class="track-name">Cana, Suor e Ferro</div>
+          <div class="track-chapter">Cap. II — Engenhos do Açúcar</div>
+        </div>
+        <div class="track-type">Percussão</div>
+        <div class="track-duration">3:18</div>
+      </div>
+
+      <div class="track-item">
+        <div class="track-num">03</div>
+        <div class="track-info">
+          <div class="track-name">Réquiem das Missões</div>
+          <div class="track-chapter">Cap. III — Companhia de Jesus</div>
+        </div>
+        <div class="track-type">Coral</div>
+        <div class="track-duration">5:05</div>
+      </div>
+
+      <div class="track-item">
+        <div class="track-num">04</div>
+        <div class="track-info">
+          <div class="track-name">Batalha dos Guararapes</div>
+          <div class="track-chapter">Cap. VI — Batalhas dos Guararapes</div>
+        </div>
+        <div class="track-type">Épico</div>
+        <div class="track-duration">6:14</div>
+      </div>
+
+      <div class="track-item">
+        <div class="track-num">05</div>
+        <div class="track-info">
+          <div class="track-name">Tambores de Palmares</div>
+          <div class="track-chapter">Cap. VII — Terra dos Quilombos</div>
+        </div>
+        <div class="track-type">Afro-Brasileira</div>
+        <div class="track-duration">4:47</div>
+      </div>
+
+      <div class="track-item">
+        <div class="track-num">06</div>
+        <div class="track-info">
+          <div class="track-name">Ouro Podre</div>
+          <div class="track-chapter">Cap. IX — Ouro de Minas Gerais</div>
+        </div>
+        <div class="track-type">Barroca</div>
+        <div class="track-duration">3:55</div>
+      </div>
+
+      <div class="track-item">
+        <div class="track-num">07</div>
+        <div class="track-info">
+          <div class="track-name">A Forca e a Liberdade</div>
+          <div class="track-chapter">Cap. XI — Créditos Finais · Tiradentes</div>
+        </div>
+        <div class="track-type">Tema Final</div>
+        <div class="track-duration">7:22</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div id="sec-timeline" class="section">
+    <div class="section-title">Cronologia do Período Colonial</div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1500</div>
+        <div class="timeline-event">Chegada de Pedro Álvares Cabral</div>
+        <div class="timeline-detail">Naus portuguesas avistam o Monte Pascoal. Início do Capítulo I.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1532</div>
+        <div class="timeline-event">Fundação de São Vicente — Primeiros Engenhos</div>
+        <div class="timeline-detail">Martim Afonso instala o primeiro engenho. Escravidão africana se expande. Capítulo II.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1549</div>
+        <div class="timeline-event">Chegada dos Jesuítas ao Brasil</div>
+        <div class="timeline-detail">Padre Manoel da Nóbrega funda o Colégio da Bahia. Capítulo III.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1555</div>
+        <div class="timeline-event">França Antártica — Invasão da Guanabara</div>
+        <div class="timeline-detail">Villegagnon funda a France Antarctique. Conflitos e drogas do sertão. Capítulo IV.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1624–1654</div>
+        <div class="timeline-event">Domínio Holandês no Nordeste</div>
+        <div class="timeline-detail">WIC ocupa Recife. Maurício de Nassau governa. Capítulos V e VI.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1648–1649</div>
+        <div class="timeline-event">Batalhas dos Guararapes</div>
+        <div class="timeline-detail">Portugueses, africanos e indígenas expulsam os holandeses. Capítulo VI.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1695</div>
+        <div class="timeline-event">Queda de Palmares — Morte de Zumbi</div>
+        <div class="timeline-detail">Fim do maior quilombo da história. Capítulo VII.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1693</div>
+        <div class="timeline-event">Descoberta do Ouro em Minas Gerais</div>
+        <div class="timeline-detail">Corrida do ouro, Vila Rica e o ciclo que mudou a colônia. Capítulo IX.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1750</div>
+        <div class="timeline-event">Tratado de Madri</div>
+        <div class="timeline-detail">Fronteiras redefinidas pelo princípio do uti possidetis. Capítulo X.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: #c0392b;"></div>
+        <div class="timeline-year">1789–1792</div>
+        <div class="timeline-event">Inconfidência Mineira · Tiradentes</div>
+        <div class="timeline-detail">Joaquim José da Silva Xavier lidera a conspiração. Condenado à forca em 21 de abril de 1792. Aparece nos créditos finais como mártir da liberdade brasileira. Capítulo XI.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CREDITS FINAL -->
+  <div id="sec-credits" class="section">
+    <div class="section-title">Créditos Finais do Jogo</div>
+
+    <div class="credits-screen">
+      <div class="flame-row">
+        <span>🕯</span><span>🕯</span><span>🕯</span>
+      </div>
+
+      <div class="portrait-frame">
+        <span style="font-size: 56px;">⚖</span>
+      </div>
+
+      <div class="credits-name">Tiradentes</div>
+      <div class="credits-title-text">Joaquim José da Silva Xavier · 1746 – 1792</div>
+
+      <div class="divider-ornament" style="color: rgba(180,130,50,0.35);">— ✦ —</div>
+
+      <p class="credits-quote">
+        "Mártir da liberdade do Brasil.<br>
+        Morreu para que um povo pudesse<br>
+        um dia sonhar com a própria nação."
+      </p>
+
+      <div class="divider-ornament" style="color: rgba(180,130,50,0.25); margin: 1rem 0;">⸻ ✦ ⸻</div>
+
+      <p style="font-family: 'Cinzel', serif; font-size: 12px; color: #5a4020; letter-spacing: 0.2em; margin-bottom: 1rem;">
+        PERÍODO COLONIAL · 1500 — 1792
+      </p>
+
+      <p style="font-size: 14px; color: #7a6040; font-style: italic; max-width: 480px; margin: 0 auto 1.5rem; line-height: 1.7;">
+        Este jogo foi desenvolvido com profundo respeito à história do Brasil e aos seus povos — indígenas, africanos e colonizadores — cujas vidas moldaram esta terra.
+      </p>
+
+      <div class="credits-date">Terra Brasilis · RPG Histórico · Brasil, 2025</div>
+
+      <div class="flame-row" style="margin-top: 1.5rem;">
+        <span>🕯</span><span>🕯</span><span>🕯</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
